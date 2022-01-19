@@ -12,4 +12,4 @@ It can be primarily used to make fast log systems, and you can easily extend it 
 
 * How do I implement PowerLog into my application?
 
-     You can read about implementing PowerLog into your application [here](docs.com/howtoimpl).
+     You can read about implementing PowerLog into your application [here](https://github.com/Thev2Andy/PowerLog/wiki/Implementation).
