@@ -42,3 +42,5 @@ namespace LogSample
     }
 }
 ```
+___
+## Complex LogTester
