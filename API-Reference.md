@@ -1,4 +1,6 @@
-# Logger.cs API
+# Logger Class API
+The class used for writing logs.
+ 
 ## • Methods
 
 ### Logger.Log ``Method``
@@ -50,3 +52,58 @@ ___
 public static bool WriteInLogFile = true;
 ```
 Toggle writing logs to a file, stored next to the caller assembly.
+
+____
+____
+
+# LogEventArgs Class API
+Log Event Arguments holder.
+
+## Fields
+
+### LogMessage ``string``
+• Definition
+
+The message of the log.
+```cs
+public string LogMessage;
+```
+
+___
+
+### MessageType ``LogType``
+• Definition
+
+The type of the log.
+```cs
+public LogType MessageType;
+```
+
+___
+
+### LogTime ``DateTime``
+• Definition
+
+The time the log was sent at.
+```cs
+public DateTime LogTime;
+```
+
+___
+
+### Timestamped ``bool``
+• Definition
+
+Is the log timestamped?
+```cs
+public bool Timestamped;
+```
+____
+
+### LogSender ``object``
+• Definition
+
+The sender of the log.
+```cs
+public object LogSender;
+```
