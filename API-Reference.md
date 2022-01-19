@@ -105,6 +105,12 @@ public static bool WriteInLogFile = true;
 ```
 Toggle writing logs to a file, stored next to the caller assembly.
 
+### Logger.LogExceptions ``Bool``
+```cs
+public static bool LogExceptions = true;
+```
+Enable auto-logging of unhandled exceptions?
+
 ___
 ### Logger.Initialized ``Bool``
 ```cs
