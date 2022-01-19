@@ -3,7 +3,7 @@ PowerLog is a lightweight logging library made in C#, designed to make logging e
 It can be primarily used to make fast log systems, and you can easily extend it by using C# events.
 
 ```cs
-PowerLog.Logger.Log("Hi! Welcome to the PowerLog docs!", LogType.Info, true, this);
+PowerLog.Logger.Log("Hi! Welcome to the PowerLog docs!", LogType.Info, true, true, true, this);
 ```
 
 * What's the purpose of PowerLog?
