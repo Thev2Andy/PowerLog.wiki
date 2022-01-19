@@ -107,3 +107,22 @@ The sender of the log.
 ```cs
 public object LogSender;
 ```
+
+___
+___
+
+# LogType Enum
+Log type enumeration.
+
+## Fields
+
+### Info ``0``
+___
+### Warning ``1``
+___
+### Error ``2``
+___
+### Fatal ``3``
+___
+### Null ``4``
+___
