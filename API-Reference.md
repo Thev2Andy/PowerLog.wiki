@@ -13,7 +13,7 @@ public static void Log(string LogMessage, LogType MessageType, bool Timestamp, o
 
 • Parameters
    
-### LogMessage ``string``
+### LogMessage ``String``
 
 The message of the log.
 
@@ -25,13 +25,13 @@ The type of the log.
    
 ___
 
-### Timestamp ``bool``
+### Timestamp ``Bool``
 
 Timestamp this log in the file?
 
 ___
 
-### LogSender ``object``
+### LogSender ``Object``
 
 The sender of the log. (Only used when passing the reference to ``LogEventArgs``)
 
@@ -47,7 +47,7 @@ Invoked on ``Log()`` call.
 
 ___
 
-### Logger.WriteInLogFile ``boolean``
+### Logger.WriteInLogFile ``Bool``
 ```cs
 public static bool WriteInLogFile = true;
 ```
@@ -61,7 +61,7 @@ Log Event Arguments holder.
 
 ## Fields
 
-### LogMessage ``string``
+### LogMessage ``String``
 • Definition
 
 The message of the log.
@@ -91,7 +91,7 @@ public DateTime LogTime;
 
 ___
 
-### Timestamped ``bool``
+### Timestamped ``Bool``
 • Definition
 
 Is the log timestamped?
@@ -100,7 +100,7 @@ public bool Timestamped;
 ```
 ____
 
-### LogSender ``object``
+### LogSender ``Object``
 • Definition
 
 The sender of the log.
@@ -116,13 +116,12 @@ Log type enumeration.
 
 ## Fields
 
-### Info ``0``
+### Info
 ___
-### Warning ``1``
+### Warning
 ___
-### Error ``2``
+### Error
 ___
-### Fatal ``3``
+### Fatal
 ___
-### Null ``4``
-___
+### Null
