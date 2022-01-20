@@ -3,7 +3,7 @@ The class used for writing logs.
  
 ## • Methods
 
-### Logger.Log ``Method``
+### Log ``Method``
 • Definition
    
 Calls a log, sent over to the ``OnLog`` event.
@@ -47,36 +47,45 @@ The sender of the log. (Only used when passing the reference to ``LogEventArgs``
 
 ___
 
-### Logger.SaveLog ``Method``
+### SaveLog ``Method``
 • Definition
    
 Saves logs in a file.
 ```cs
 public static void SaveLog(object, EventArgs)
 ```
+___
+
+### ClearLog ``Method``
+• Definition
+   
+Saves logs in a file.
+```cs
+public static void ClearLog(bool, bool)
+```
 
 • Parameters
    
-### Sender ``Object``
+### DeleteFile ``Bool``
 
-The event sender.
+Delete the log file?
 
 ___
-### Args ``EventArgs``
+### InvokeClearEvent ``Bool``
 
-The arguments of the event.
+Invoke the ``OnClear`` event?
 
 ___
 ___
 
 ## • Fields / Properties
-### Logger.OnLog ``EventHandler<LogEventArgs>``
+### OnLog ``EventHandler<LogEventArgs>``
 ```cs
 public static event EventHandler<LogEventArgs> OnLog;
 ```
 Invoked on ``Log()`` call.
 ___
-### Logger.OnClear ``EventHandler<EventArgs>``
+### OnClear ``EventHandler<EventArgs>``
 ```cs
 public static event EventHandler<LogEventArgs> OnClear;
 ```
@@ -89,7 +98,7 @@ Holds information regarding the current logging session.
 
 ## • Methods
 
-### LogSession.Initialize ``Method``
+### Initialize ``Method``
 • Definition
    
 Initializes the LogSession, Logger and the cache cleaner.
@@ -97,7 +106,7 @@ Initializes the LogSession, Logger and the cache cleaner.
 public static void Initialize()
 ```
 ___
-### LogSession.ClearCache ``Method``
+### ClearCache ``Method``
 • Definition
    
 Clears the log cache, releasing memory and saving the cached logs in the log file.
@@ -109,26 +118,26 @@ ___
  
 ## • Fields / Properties
 
-### LogSession.Initialized ``Bool``
+### Initialized ``Bool``
 ```cs
 public static bool Initialized { get; internal set; }
 ```
 Toggle writing logs to a file, stored next to the caller assembly.
 ___
-### LogSession.LogCache ``String``
+### LogCache ``String``
 ```cs
 public static string LogCache {get; internal set;}
 ```
 Stores all logs called since last clear/autoclear.
 
-### LogSession.LogExceptions ``Bool``
+### LogExceptions ``Bool``
 ```cs
 public static bool LogExceptions = true;
 ```
 Enable auto-logging of unhandled exceptions?
 
 ___
-### LogSession.LogPath ``String``
+### LogPath ``String``
 ```cs
 public static string LogPath;
 ```
@@ -136,21 +145,21 @@ The path to the log file. (Bug Potential!)
 
 ___
 
-### LogSession.AutoCacheClear ``Bool``
+### AutoCacheClear ``Bool``
 ```cs
 public static bool AutoCacheClear = true;
 ```
 Is the log session clearing the log cache? (Unless manually cleared, disabling this will cause memory leaks in managed code.)
 ___
 
-### LogSession.CacheClearInterval ``Float``
+### CacheClearInterval ``Float``
 ```cs
 public static float CacheClearInterval {get; private set;}
 ```
 The interval between cache clear calls.
 ___
 
-### LogSession.LoggingStripped ``Bool``
+### LoggingStripped ``Bool``
 ```cs
 public static bool LoggingStripped {get; private set;}
 ```
