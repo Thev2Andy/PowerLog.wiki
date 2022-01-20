@@ -29,3 +29,5 @@ namespace LogSample
     }
 }
 ```
+
+More examples coming soon!
