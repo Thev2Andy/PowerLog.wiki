@@ -8,7 +8,7 @@ The class used for writing logs.
    
 Calls a log, sent over to the ``OnLog`` event.
 ```cs
-public static void Log(string LogMessage, LogType MessageType, bool SaveLogToFile, bool Timestamp, bool TriggerLogEvent, object LogSender)
+public static void Log(string, LogType, bool, bool, bool, object)
 ```
 
 • Parameters
@@ -47,12 +47,12 @@ The sender of the log. (Only used when passing the reference to ``LogEventArgs``
 
 ___
 
-### Logger.SaveLogToFile ``Method``
+### Logger.SaveLog ``Method``
 • Definition
    
-Saves the entire log in a file.
+Saves logs in a file.
 ```cs
-public static void SaveLogToFile(object Sender, EventArgs Args)
+public static void SaveLog(object, EventArgs)
 ```
 
 • Parameters
@@ -67,64 +67,94 @@ ___
 The arguments of the event.
 
 ___
-
-### Logger.LogException ``Method``
-• Definition
-   
-Used internally to log unhandled exceptions.
-```cs
-public static void LogExceptions(object Sender, UnhandledExceptionEventArgs ExceptionArgs)
-```
-
-• Parameters
-   
-### Sender ``Object``
-
-The event sender.
-
-___
-### ExceptionArgs ``UnhandledExceptionEventArgs``
-
-The arguments of the unhandled exception event.
-
-___
 ___
 
-## Fields / Properties
+## • Fields / Properties
 ### Logger.OnLog ``EventHandler<LogEventArgs>``
 ```cs
 public static event EventHandler<LogEventArgs> OnLog;
 ```
 Invoked on ``Log()`` call.
-
+___
+### Logger.OnClear ``EventHandler<EventArgs>``
+```cs
+public static event EventHandler<LogEventArgs> OnClear;
+```
+Invoked on ``ClearLog()`` call.
+___
 ___
 
-### Logger.WriteInLogFile ``Bool``
+# LogSession Class API
+Holds information regarding the current logging session.
+
+## • Methods
+
+### LogSession.Initialize ``Method``
+• Definition
+   
+Initializes the LogSession, Logger and the cache cleaner.
 ```cs
-public static bool WriteInLogFile = true;
+public static void Initialize()
+```
+___
+### LogSession.ClearCache ``Method``
+• Definition
+   
+Clears the log cache, releasing memory and saving the cached logs in the log file.
+```cs
+public static void ClearCache()
+```
+___
+___
+ 
+## • Fields / Properties
+
+### LogSession.Initialized ``Bool``
+```cs
+public static bool Initialized { get; internal set; }
 ```
 Toggle writing logs to a file, stored next to the caller assembly.
+___
+### LogSession.LogCache ``String``
+```cs
+public static string LogCache {get; internal set;}
+```
+Stores all logs called since last clear/autoclear.
 
-### Logger.LogExceptions ``Bool``
+### LogSession.LogExceptions ``Bool``
 ```cs
 public static bool LogExceptions = true;
 ```
 Enable auto-logging of unhandled exceptions?
 
 ___
-### Logger.Initialized ``Bool``
+### LogSession.LogPath ``String``
 ```cs
-public static bool Initialized {get; private set;}
+public static string LogPath;
 ```
-Determines if the Logger has been initialized.
+The path to the log file. (Bug Potential!)
 
 ___
 
-### Logger.EntireLog ``String``
+### LogSession.AutoCacheClear ``Bool``
 ```cs
-public static string EntireLog {get; private set;}
+public static bool AutoCacheClear = true;
 ```
-Stores all logs, called from the start of the application until now.
+Is the log session clearing the log cache? (Unless manually cleared, disabling this will cause memory leaks in managed code.)
+___
+
+### LogSession.CacheClearInterval ``Float``
+```cs
+public static float CacheClearInterval {get; private set;}
+```
+The interval between cache clear calls.
+___
+
+### LogSession.LoggingStripped ``Bool``
+```cs
+public static bool LoggingStripped {get; private set;}
+```
+Is the "-nolog" launch parameter active?
 
 ____
 ____
@@ -132,7 +162,7 @@ ____
 # LogEventArgs Class API
 Log Event Arguments holder.
 
-## Fields / Properties
+## • Fields / Properties
 
 ### LogMessage ``String``
 • Definition
@@ -187,13 +217,15 @@ ___
 # LogType Enum
 Log type enumeration.
 
-## Fields / Properties
+## • Fields / Properties
 
 ### Info
 ___
 ### Warning
 ___
 ### Error
+___
+### Network
 ___
 ### Fatal
 ___
