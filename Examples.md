@@ -11,28 +11,15 @@ namespace LogSample
         static void Main(string[] args)
         {
             Logger.OnLog += OnLog;
-            Logger.WriteInLogFile = false;
+            LogSession.WriteInLogFile = true;
+            LogSession.CacheClearInterval = 0.05f;
+            LogSession.Initialize();
 
-            Loop(); // We use async to not freze the thread between logs.
+            Log:
+            Logger.Log("Hello PowerLog!", LogType.Null, false, false, true, null);
+            System.Threading.Tasks.Task.Delay(1);
 
-            while (true) {
-                // Prevents the program from exiting.
-            }
-        }
-
-        public static async System.Threading.Tasks.Task Loop()
-        {
-            Logger.Log("Press Space to begin..", LogType.Null, true, false, true, null);
-            if (Console.ReadKey().Key == ConsoleKey.Spacebar)
-            {
-                Console.WriteLine();
-
-                while (true)
-                {
-                    Logger.Log("Hello PowerLog!", LogType.Null, true, false, true, null);
-                    await System.Threading.Tasks.Task.Delay(150);
-                }
-            }
+            goto Log;
         }
 
         public static void OnLog(object sender, LogEventArgs logEventArgs)
