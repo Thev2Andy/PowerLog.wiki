@@ -17,6 +17,6 @@
 
    4) You might want to configure PowerLog's LogSession / Logger system, so it's probably a good idea to see the [API Reference](https://github.com/Thev2Andy/PowerLog/wiki/API-Reference).
 
-   By default, there is no visual feedback of the logging system, to do that you can subscribe to the ``OnLog`` event, and depending on your preference, you might want to turn off writing logs to the PowerLog log file.
+   By default, there is no visual feedback of the logging system, to do that you can subscribe to the [`OnLog`](https://github.com/Thev2Andy/PowerLog/wiki/API-Reference#onlog-eventhandlerlogeventargs) event, and depending on your preference, you might want to turn off writing logs to the PowerLog log file.
 
    
