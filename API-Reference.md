@@ -141,7 +141,21 @@ ___
 ```cs
 public static string LogPath;
 ```
-The path to the log file. (Bug Potential!)
+The path to the log file.
+
+___
+### LogFileName ``String``
+```cs
+public static string LogFileName;
+```
+The name of the log file.
+
+___
+### LogFileExtension ``String``
+```cs
+public static string LogFileExtension;
+```
+The file extension of the log file.
 
 ___
 
