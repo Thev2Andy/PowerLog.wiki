@@ -12,7 +12,7 @@ namespace LogSample
         {
             Logger.OnLog += OnLog;
             LogSession.WriteInLogFile = true;
-            LogSession.CacheClearInterval = 0.05f;
+            LogSession.LogSizeThreshold = 5000000;
             LogSession.Initialize();
 
             Log:
@@ -22,9 +22,9 @@ namespace LogSample
             goto Log;
         }
 
-        public static void OnLog(object sender, LogEventArgs logEventArgs)
+        public static void OnLog(object Sender, LogEventArgs LogArgs)
         {
-            Console.WriteLine(logEventArgs.LogMessage);
+            Console.WriteLine(LogArgs.LogMessage);
         }
     }
 }
