@@ -1,3 +1,7 @@
+## Warning!
+This documentation is outdated! Last version: 1.1.5
+___
+
 # Logger Class API
 The class used for writing logs.
  
