@@ -1,5 +1,8 @@
 ## Warning!
 This documentation is outdated! Last version: 1.1.5
+
+> [!IMPORTANT]
+> The wiki is no longer being maintained, and is now kept as historical reference. (And will be removed in the future.)
 ___
 
 # Logger Class API
