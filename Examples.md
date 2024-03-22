@@ -1,4 +1,7 @@
 # Examples
+> [!IMPORTANT]
+> The wiki is no longer being maintained, and is now kept as historical reference. (And will be removed in the future.)
+
 ## Simple LogSample
 ```cs
 using System;
