@@ -6,6 +6,9 @@ It can be primarily used to make fast log systems, and you can easily extend it 
 PowerLog.Log.LogL("Hi! Welcome to the PowerLog docs!", LogType.Info, LogMode.Default);
 ```
 
+> [!IMPORTANT]
+> The wiki is no longer being maintained, and is now kept as historical reference. (And will be removed in the future.)
+
 * What's the purpose of PowerLog?
 
      It can be used to make fast and modular logging systems.
