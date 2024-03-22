@@ -1,4 +1,6 @@
 # How to implement PowerLog?
+> [!IMPORTANT]
+> The wiki is no longer being maintained, and is now kept as historical reference. (And will be removed in the future.)
    Implementing PowerLog into your VS project:
 
    1) Get the PowerLog binaries, either by compiling it yourself / downloading it from the Releases tab, or aditionally, get the CSPROJ files.
